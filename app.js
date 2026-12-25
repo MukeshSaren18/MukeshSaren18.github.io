@@ -15,17 +15,19 @@
   // Store live GitHub stats when available (non-blocking progressive enhancement)
   const repoStats = new Map();
 
-  // 1. Theme Toggle
+  // 1. Theme Toggle (Light theme default)
   const root = document.documentElement;
-  const savedTheme = localStorage.getItem("msr-theme");
+  const savedTheme = localStorage.getItem("msr-theme-v2");
   if (savedTheme === "light" || savedTheme === "dark") {
     root.setAttribute("data-theme", savedTheme);
+  } else {
+    root.setAttribute("data-theme", "light");
   }
 
   document.getElementById("themeToggle")?.addEventListener("click", () => {
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
-    localStorage.setItem("msr-theme", next);
+    localStorage.setItem("msr-theme-v2", next);
   });
 
   // 2. Mobile Navigation

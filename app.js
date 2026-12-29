@@ -1,4 +1,4 @@
-// Interactive Portfolio Controller — Mukesh Saren Ramu
+// Interactive Azure Databricks Workspace Portfolio Controller — Mukesh Saren Ramu
 
 (() => {
   const {
@@ -12,10 +12,10 @@
     education,
   } = PORTFOLIO_DATA;
 
-  // Store live GitHub stats when available (non-blocking progressive enhancement)
   const repoStats = new Map();
+  let searchQuery = "";
 
-  // 1. Theme Toggle (Light theme default)
+  // 1. Theme Toggle (Light DuBois UI default)
   const root = document.documentElement;
   const savedTheme = localStorage.getItem("msr-theme-v2");
   if (savedTheme === "light" || savedTheme === "dark") {
@@ -30,23 +30,42 @@
     localStorage.setItem("msr-theme-v2", next);
   });
 
-  // 2. Mobile Navigation
-  const mobileBtn = document.getElementById("mobileMenuBtn");
-  const mobileNav = document.getElementById("mobileNav");
-  mobileBtn?.addEventListener("click", () => {
-    const isOpen = !mobileNav.hidden;
-    mobileNav.hidden = isOpen;
-    mobileBtn.setAttribute("aria-expanded", String(!isOpen));
+  // 2. Responsive Sidebar Drawer + Active Nav Highlight
+  const sidebar = document.getElementById("sidebar");
+  document.getElementById("sidebarToggle")?.addEventListener("click", () => {
+    sidebar?.classList.add("open");
+  });
+  document.getElementById("sidebarClose")?.addEventListener("click", () => {
+    sidebar?.classList.remove("open");
   });
 
-  mobileNav?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mobileNav.hidden = true;
-      mobileBtn?.setAttribute("aria-expanded", "false");
+  const navItems = Array.from(document.querySelectorAll(".sidebar-nav .nav-item"));
+  navItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      navItems.forEach((n) => n.classList.toggle("active", n === item));
+      sidebar?.classList.remove("open");
     });
   });
 
-  // 3. Interactive Medallion Pipeline DAG
+  // 3. Workspace Live Search (filters projects & skills, supports "/" shortcut)
+  const searchInput = document.getElementById("workspaceSearch");
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault();
+      searchInput?.focus();
+    }
+  });
+
+  searchInput?.addEventListener("input", (e) => {
+    searchQuery = e.target.value.trim().toLowerCase();
+    renderProjects();
+    renderSkills();
+    if (searchQuery) {
+      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  // 4. Interactive Medallion Workflows DAG
   const dagFlow = document.getElementById("dagFlow");
   const dagInspector = document.getElementById("dagInspector");
   let activeNodeId = pipelineNodes[0].id;
@@ -89,7 +108,7 @@
     });
   }
 
-  // 4. KPI Strip
+  // 5. KPI Strip
   function renderKpis() {
     const grid = document.getElementById("kpiGrid");
     if (!grid) return;
@@ -106,24 +125,32 @@
       .join("");
   }
 
-  // 5. Projects Grid + Category Filter + Live GitHub Enrichment
+  // 6. Repos & Projects Grid
   let activeProjectFilter = "all";
 
   function renderProjects() {
     const grid = document.getElementById("projectsGrid");
     if (!grid) return;
 
-    const filtered =
-      activeProjectFilter === "all"
-        ? projects
-        : projects.filter((p) => p.category === activeProjectFilter);
+    const filtered = projects.filter((p) => {
+      const catOk = activeProjectFilter === "all" || p.category === activeProjectFilter;
+      if (!catOk) return false;
+      if (!searchQuery) return true;
+      const hay = `${p.title} ${p.repo} ${p.summary} ${p.categoryLabel} ${p.stack.join(" ")}`.toLowerCase();
+      return hay.includes(searchQuery);
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="exp-card" style="grid-column:1/-1">No matching repositories for "<strong>${searchQuery}</strong>". Clear search to view all 9 repositories.</div>`;
+      return;
+    }
 
     grid.innerHTML = filtered
       .map((project) => {
         const live = repoStats.get(project.repo.toLowerCase());
         const liveBadge = live
-          ? `<span class="repo-meta mono" title="Live GitHub repository metadata">★ ${live.stars} · ${live.language || "Python"}</span>`
-          : `<span class="repo-meta mono">${project.repo}</span>`;
+          ? `<span class="repo-meta mono">★ ${live.stars} · ${live.language || "Python"}</span>`
+          : `<span class="repo-meta mono">Repos/${project.repo}</span>`;
 
         return `
         <article class="project-card">
@@ -131,18 +158,15 @@
             <span class="cat-badge mono">${project.categoryLabel}</span>
             ${liveBadge}
           </div>
-
           <h3 class="project-title">${project.title}</h3>
           <div class="project-highlight mono">${project.highlight}</div>
           <p class="project-summary">${project.summary}</p>
-
           <div class="chip-list">
             ${project.stack.map((tech) => `<span class="chip">${tech}</span>`).join("")}
           </div>
-
           <div class="project-actions">
             <button class="btn btn-sm btn-secondary inspect-btn" data-project="${project.id}">
-              Inspect Architecture
+              Inspect DAG
             </button>
             <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
               GitHub ↗
@@ -168,7 +192,7 @@
     renderProjects();
   });
 
-  // 6. Architecture Modal
+  // 7. Architecture Modal
   const modal = document.getElementById("projectModal");
   const modalCategory = document.getElementById("modalCategory");
   const modalTitle = document.getElementById("modalTitle");
@@ -179,7 +203,7 @@
     const project = projects.find((p) => p.id === projectId);
     if (!project || !modal) return;
 
-    modalCategory.textContent = `${project.categoryLabel.toUpperCase()} // ${project.repo}`;
+    modalCategory.textContent = `Repos / ${profile.githubUsername} / ${project.repo}`;
     modalTitle.textContent = project.title;
     modalGithubLink.href = project.url;
 
@@ -251,7 +275,7 @@
     if (e.key === "Escape" && modal && !modal.hidden) closeProjectModal();
   });
 
-  // 7. Experience Timeline
+  // 8. Experience
   function renderExperience() {
     const container = document.getElementById("experienceTimeline");
     if (!container) return;
@@ -296,18 +320,22 @@
       .join("");
   }
 
-  // 8. Skills Matrix
+  // 9. Catalog / Skills Matrix
   function renderSkills() {
     const grid = document.getElementById("skillsGrid");
     if (!grid) return;
 
-    grid.innerHTML = skills
+    const filtered = skills.filter((group) => {
+      if (!searchQuery) return true;
+      const hay = `${group.category} ${group.items.join(" ")}`.toLowerCase();
+      return hay.includes(searchQuery);
+    });
+
+    grid.innerHTML = filtered
       .map(
         (group) => `
       <article class="skill-card">
-        <div class="skill-card-head">
-          <h3 class="skill-cat">${group.category}</h3>
-        </div>
+        <h3 class="skill-cat">${group.category}</h3>
         ${group.note ? `<p class="skill-note mono">${group.note}</p>` : ""}
         <div class="chip-list" style="margin-bottom:0">
           ${group.items.map((item) => `<span class="chip">${item}</span>`).join("")}
@@ -318,7 +346,7 @@
       .join("");
   }
 
-  // 9. Certifications Vault
+  // 10. Certifications
   let activeIssuer = "all";
 
   function renderCertifications() {
@@ -363,7 +391,7 @@
     renderCertifications();
   });
 
-  // 10. Education
+  // 11. Education
   function renderEducation() {
     const grid = document.getElementById("educationGrid");
     if (!grid) return;
@@ -388,7 +416,20 @@
       .join("");
   }
 
-  // 11. Copy Buttons
+  // 12. Interactive Databricks SQL Editor Run Button + Copy Buttons
+  const runSqlBtn = document.getElementById("runSqlBtn");
+  const sqlRuntime = document.getElementById("sqlRuntime");
+  runSqlBtn?.addEventListener("click", () => {
+    if (!sqlRuntime) return;
+    runSqlBtn.disabled = true;
+    sqlRuntime.textContent = "Running on Dublin Serverless...";
+    setTimeout(() => {
+      const ms = (0.08 + Math.random() * 0.08).toFixed(2);
+      sqlRuntime.textContent = `${ms}s · Refreshed just now`;
+      runSqlBtn.disabled = false;
+    }, 350);
+  });
+
   function attachCopy(button, text) {
     button.addEventListener("click", async () => {
       try {
@@ -397,7 +438,7 @@
         button.textContent = "Copied!";
         setTimeout(() => {
           button.textContent = orig;
-        }, 1600);
+        }, 1500);
       } catch {
         button.textContent = "Copy failed";
       }
@@ -414,11 +455,11 @@
     attachCopy(copySqlBtn, sqlCode.textContent.trim());
   }
 
-  // 12. Footer Year
+  // 13. Footer Year
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // 13. Live GitHub Enrichment (non-blocking; fails silently offline)
+  // 14. Live GitHub Enrichment
   async function enrichFromGitHub() {
     try {
       const res = await fetch(
@@ -437,11 +478,10 @@
       });
       renderProjects();
     } catch {
-      // Offline or rate-limited: keep curated metadata cleanly
+      // Offline fallback cleanly preserved
     }
   }
 
-  // Initial Render
   renderDag();
   renderKpis();
   renderProjects();

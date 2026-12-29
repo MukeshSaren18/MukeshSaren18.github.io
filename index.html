@@ -3,340 +3,406 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mukesh Saren Ramu | Azure, Databricks &amp; Fabric Data Engineer</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261225" />
+  <title>Mukesh Saren Ramu | Azure Databricks Workspace Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261229e" />
   <meta
     name="description"
-    content="Portfolio of Mukesh Saren Ramu — Azure & Databricks Data Engineer in Dublin, Ireland. 400+ production pipelines, 2TB+ daily Lakehouse workloads, 9 Databricks & Microsoft certifications."
+    content="Portfolio of Mukesh Saren Ramu — Azure, Databricks & Fabric Data Engineer in Dublin, Ireland. 400+ production pipelines, 2TB+ daily Lakehouse workloads, 9 Databricks & Microsoft certifications."
   />
-  <meta property="og:title" content="Mukesh Saren Ramu | Modern Data Engineering Portfolio" />
-  <meta
-    property="og:description"
-    content="Azure Data Engineer, Databricks Lakehouse Architect, and MSc AI candidate in Dublin. Explore production systems, GitHub projects, and verified credentials."
-  />
-  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261225b" />
+  <link rel="stylesheet" href="styles.css?v=20261229e" />
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
-
-  <!-- Top Navigation -->
-  <header class="site-header" id="top">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Mukesh Saren Ramu Home">
-        <span class="brand-mark">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="currentColor" stroke-width="2" />
-            <path d="M12 22V12M12 12L21 7M12 12L3 7" stroke="currentColor" stroke-width="1.8" />
+  <div class="workspace-shell" id="top">
+    <!-- Left Databricks Workspace Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-top">
+        <a href="#overview" class="ws-brand">
+          <span class="dbx-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+              <path d="M16 3L29 10.2L16 17.4L3 10.2L16 3Z" stroke="#FF3621" stroke-width="2.5" stroke-linejoin="round" fill="rgba(255,54,33,0.12)"/>
+              <path d="M3 16L16 23.2L29 16" stroke="#FF3621" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 21.8L16 29L29 21.8" stroke="#0078D4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div class="ws-brand-text">
+            <span class="ws-brand-title">databricks</span>
+            <span class="ws-brand-sub">Azure · Mukesh</span>
+          </div>
+        </a>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"></path>
           </svg>
-        </span>
-        <span class="brand-text">mukesh<span class="brand-accent">.data</span></span>
-      </a>
+        </button>
+      </div>
 
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#stack">Tech Stack</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
+      <div class="sidebar-cta">
+        <a href="#contact" class="new-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span>Connect / Hire</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">WORKSPACE</div>
+          <a href="#overview" class="nav-item active" data-section="overview">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a href="#projects" class="nav-item" data-section="projects">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+            </svg>
+            <span>Repos &amp; Projects</span>
+            <span class="nav-count mono">9</span>
+          </a>
+          <a href="#experience" class="nav-item" data-section="experience">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="6" cy="6" r="2.5"></circle>
+              <circle cx="18" cy="12" r="2.5"></circle>
+              <circle cx="6" cy="18" r="2.5"></circle>
+              <path d="M8.5 7l7 4M8.5 17l7-4"></path>
+            </svg>
+            <span>Workflows &amp; Experience</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">DATA &amp; GOVERNANCE</div>
+          <a href="#stack" class="nav-item" data-section="stack">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+              <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+              <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"></path>
+            </svg>
+            <span>Catalog &amp; Stack</span>
+          </a>
+          <a href="#certifications" class="nav-item" data-section="certifications">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="8" r="5"></circle>
+              <path d="M8.5 12.5L7 21l5-2.5L17 21l-1.5-8.5"></path>
+            </svg>
+            <span>Certifications</span>
+            <span class="nav-count mono">9</span>
+          </a>
+          <a href="#education" class="nav-item" data-section="education">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M2 10l10-5 10 5-10 5-10-5z"></path>
+              <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path>
+            </svg>
+            <span>Education</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">SQL &amp; CONTACT</div>
+          <a href="#contact" class="nav-item" data-section="contact">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+            <span>SQL Editor &amp; Contact</span>
+          </a>
+        </div>
       </nav>
 
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      <div class="sidebar-footer">
+        <div class="cluster-box">
+          <div class="cluster-row">
+            <span class="cluster-dot" aria-hidden="true"></span>
+            <span class="cluster-name">dublin-prod-cluster</span>
+          </div>
+          <div class="cluster-meta mono">Stamp 1G · Avail Jan 2027</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace-main">
+      <!-- Top Databricks Utility Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Open workspace sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+          <div class="breadcrumb mono">
+            <span class="crumb-root">azure-databricks</span>
+            <span class="crumb-sep">/</span>
+            <span class="crumb-user">mukesh-saren-ramu</span>
+          </div>
+        </div>
+
+        <div class="topbar-search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
           </svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        <a href="https://github.com/MukeshSaren18" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
-          GitHub
-        </a>
-        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#stack">Tech Stack</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </header>
-
-  <main>
-    <!-- Hero Section -->
-    <section class="hero section">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span class="mono">PIPELINE HEALTHY · DUBLIN, IRELAND · TARGETING JAN 2027</span>
-          </div>
-
-          <h1 class="hero-title">
-            Mukesh Saren Ramu
-            <span class="hero-role">Azure, Databricks &amp; Fabric Data Engineer</span>
-          </h1>
-
-          <p class="hero-desc">
-            I design and operate enterprise Medallion Lakehouse platforms, real-time Kafka and Spark streaming pipelines, and AI-assisted data systems. Three years of production ownership at TCS (ALDI DX) running 400+ concurrent pipelines and 2TB+ daily data at 99%+ SLA.
-          </p>
-
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">
-              Explore Projects
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M13 5l7 7-7 7"></path>
-              </svg>
-            </a>
-            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-            <a href="https://linkedin.com/in/mukeshsarenr" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-              LinkedIn ↗
-            </a>
-          </div>
-
-          <div class="hero-meta mono">
-            <span>MSc AI @ National College of Ireland</span>
-            <span class="sep">/</span>
-            <span>9 Databricks &amp; Microsoft Certs</span>
-            <span class="sep">/</span>
-            <span>Stamp 1G (No Permit Required)</span>
-          </div>
+          <input
+            type="search"
+            id="workspaceSearch"
+            placeholder="Search repos, Databricks, Fabric, Snowflake, MLflow..."
+            aria-label="Search portfolio projects and skills"
+          />
+          <kbd class="mono">/</kbd>
         </div>
 
-        <!-- Interactive Medallion Pipeline Telemetry Panel -->
-        <div class="pipeline-panel" aria-label="Interactive Medallion Lakehouse Architecture">
-          <div class="panel-header">
-            <div class="panel-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <span class="mono panel-title">lakehouse_dag.prod // medallion_flow</span>
-            <span class="mono panel-badge">99%+ SLA</span>
-          </div>
-
-          <div class="dag-flow" id="dagFlow" role="tablist" aria-label="Lakehouse architecture layers">
-            <!-- Populated by app.js -->
-          </div>
-
-          <div class="dag-inspector" id="dagInspector" role="tabpanel">
-            <!-- Populated by app.js -->
-          </div>
+        <div class="topbar-right">
+          <span class="compute-pill mono" title="Production SLA & Runtime">
+            <span class="cluster-dot"></span>
+            <span>Runtime 15.4 LTS · 99%+ SLA</span>
+          </span>
+          <a href="https://github.com/MukeshSaren18" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+            GitHub ↗
+          </a>
+          <a href="https://linkedin.com/in/mukeshsarenr" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+            LinkedIn ↗
+          </a>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <div class="avatar-pill mono" title="Mukesh Saren Ramu">MR</div>
         </div>
-      </div>
+      </header>
 
-      <!-- KPI Telemetry Strip -->
-      <div class="container">
-        <div class="kpi-grid" id="kpiGrid">
-          <!-- Populated by app.js -->
-        </div>
-      </div>
-    </section>
+      <!-- Scrollable Workspace Content -->
+      <main class="workspace-content">
+        <!-- 01. Workspace Overview & Interactive Workflows DAG -->
+        <section class="ws-section" id="overview">
+          <div class="hero-card">
+            <div class="hero-top">
+              <div class="hero-copy">
+                <div class="ws-tags">
+                  <span class="tag tag-azure mono">AZURE DATA PLATFORM</span>
+                  <span class="tag tag-lava mono">DATABRICKS LAKEHOUSE</span>
+                  <span class="tag tag-green mono">● DUBLIN, IRELAND · STAMP 1G</span>
+                </div>
+                <h1 class="hero-title">Mukesh Saren Ramu</h1>
+                <p class="hero-role">Azure, Databricks &amp; Fabric Data Engineer</p>
+                <p class="hero-desc">
+                  Data Engineer with 3 years of production ownership at TCS (ALDI DX) running 400+ concurrent pipelines and 2TB+ daily data at 99%+ SLA across Azure Data Factory, Azure Databricks, and ADLS Gen2. Completing an MSc in Artificial Intelligence at National College of Ireland (Dublin), backed by 9 verified Databricks and Microsoft certifications.
+                </p>
+                <div class="hero-actions">
+                  <a href="#projects" class="btn btn-primary">Open Repos &amp; Projects</a>
+                  <a href="#contact" class="btn btn-secondary">Run Profile SQL / Contact</a>
+                  <a href="https://github.com/MukeshSaren18" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">github.com/MukeshSaren18 ↗</a>
+                </div>
+              </div>
 
-    <!-- Selected GitHub Projects -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow mono">01 // GITHUB REPOSITORIES</span>
-            <h2 class="section-title">Featured Data Engineering &amp; AI Projects</h2>
-            <p class="section-sub">
-              End-to-end systems from <a href="https://github.com/MukeshSaren18" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/MukeshSaren18</a> spanning Microsoft Fabric, Azure Databricks, Snowflake, AWS DevSecOps, real-time feature stores, and MSc RAG research.
-            </p>
-          </div>
-          <div class="filter-bar" id="projectFilters" role="group" aria-label="Filter projects by domain">
-            <button class="filter-btn active" data-filter="all">All (9)</button>
-            <button class="filter-btn" data-filter="platform">Cloud &amp; Lakehouse (4)</button>
-            <button class="filter-btn" data-filter="streaming">Streaming &amp; ML (2)</button>
-            <button class="filter-btn" data-filter="genai">GenAI &amp; Research (3)</button>
-          </div>
-        </div>
-
-        <div class="projects-grid" id="projectsGrid">
-          <!-- Populated by app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section class="section section-alt" id="experience">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow mono">02 // PRODUCTION EXPERIENCE</span>
-            <h2 class="section-title">Where I Shipped at Scale</h2>
-            <p class="section-sub">
-              Metric-first delivery across enterprise retail data platforms, cloud migration, real-time streaming, and L3 reliability engineering.
-            </p>
-          </div>
-        </div>
-
-        <div class="timeline" id="experienceTimeline">
-          <!-- Populated by app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Tech Stack Matrix -->
-    <section class="section" id="stack">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow mono">03 // PLATFORM ARCHITECTURE</span>
-            <h2 class="section-title">Modern Data Engineering Stack</h2>
-            <p class="section-sub">
-              Production-tested Azure, Databricks, streaming, BI, and MLOps tools, with clear separation between production systems and personal platform builds.
-            </p>
-          </div>
-        </div>
-
-        <div class="skills-grid" id="skillsGrid">
-          <!-- Populated by app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Certifications Vault -->
-    <section class="section section-alt" id="certifications">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow mono">04 // VERIFIED CREDENTIALS</span>
-            <h2 class="section-title">9 Databricks &amp; Microsoft Certifications</h2>
-            <p class="section-sub">
-              Every credential links directly to its official Databricks or Microsoft verification record.
-            </p>
-          </div>
-          <div class="filter-bar" id="certFilters" role="group" aria-label="Filter certifications by issuer">
-            <button class="filter-btn active" data-issuer="all">All (9)</button>
-            <button class="filter-btn" data-issuer="Databricks">Databricks (5)</button>
-            <button class="filter-btn" data-issuer="Microsoft">Microsoft (4)</button>
-          </div>
-        </div>
-
-        <div class="certs-grid" id="certsGrid">
-          <!-- Populated by app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Education Section -->
-    <section class="section" id="education">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow mono">05 // ACADEMIC FOUNDATION</span>
-            <h2 class="section-title">Education</h2>
-          </div>
-        </div>
-
-        <div class="edu-grid" id="educationGrid">
-          <!-- Populated by app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact & Interactive SQL Profile -->
-    <section class="section section-alt" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-copy">
-          <span class="eyebrow mono">06 // CONNECT</span>
-          <h2 class="section-title">Let's Build Reliable Data Systems</h2>
-          <p class="section-sub">
-            Based in Dublin, Ireland and targeting Mid-to-Senior Azure Data Engineer, Databricks Data Engineer, Fabric Data Engineer, Data Platform, and AI/ML Engineer roles starting around January 2027. Stamp 1G, authorised to work full-time in Ireland with no employment permit required. Open to hybrid, onsite, or relocation.
-          </p>
-
-          <div class="contact-cards">
-            <div class="contact-card">
-              <span class="mono contact-label">EMAIL</span>
-              <div class="contact-row">
-                <a href="mailto:mukesh.saren012@gmail.com" class="contact-value">mukesh.saren012@gmail.com</a>
-                <button class="copy-btn mono" data-copy="mukesh.saren012@gmail.com" aria-label="Copy email">Copy</button>
+              <!-- Interactive Databricks Workflows DAG -->
+              <div class="dag-panel" aria-label="Interactive Medallion Lakehouse Workflow">
+                <div class="panel-header">
+                  <div class="panel-title-wrap">
+                    <span class="dag-badge-icon" aria-hidden="true">▸</span>
+                    <span class="mono panel-title">Workflows / medallion_lakehouse_prod</span>
+                  </div>
+                  <span class="status-chip mono">✓ Succeeded · 99%+ SLA</span>
+                </div>
+                <div class="dag-flow" id="dagFlow" role="tablist" aria-label="Lakehouse workflow tasks"></div>
+                <div class="dag-inspector" id="dagInspector" role="tabpanel"></div>
               </div>
             </div>
 
-            <div class="contact-card">
-              <span class="mono contact-label">PHONE (IRELAND)</span>
-              <div class="contact-row">
-                <a href="tel:+353892161084" class="contact-value">+353 89 216 1084</a>
-                <button class="copy-btn mono" data-copy="+353 89 216 1084" aria-label="Copy phone">Copy</button>
+            <!-- Workspace KPI Summary Bar -->
+            <div class="kpi-strip" id="kpiGrid"></div>
+          </div>
+        </section>
+
+        <!-- 02. Repos & Projects -->
+        <section class="ws-section" id="projects">
+          <div class="section-header">
+            <div>
+              <div class="section-crumb mono">Workspace / Repos / MukeshSaren18</div>
+              <h2 class="section-title">Featured Data Engineering &amp; AI Repositories</h2>
+            </div>
+            <div class="filter-bar" id="projectFilters" role="group" aria-label="Filter projects by domain">
+              <button class="filter-btn active" data-filter="all">All (9)</button>
+              <button class="filter-btn" data-filter="platform">Cloud &amp; Lakehouse (4)</button>
+              <button class="filter-btn" data-filter="streaming">Streaming &amp; ML (2)</button>
+              <button class="filter-btn" data-filter="genai">GenAI &amp; Research (3)</button>
+            </div>
+          </div>
+
+          <div class="projects-grid" id="projectsGrid"></div>
+        </section>
+
+        <!-- 03. Workflows & Production Experience -->
+        <section class="ws-section" id="experience">
+          <div class="section-header">
+            <div>
+              <div class="section-crumb mono">Workflows / Production History</div>
+              <h2 class="section-title">Production Experience</h2>
+            </div>
+          </div>
+
+          <div class="timeline" id="experienceTimeline"></div>
+        </section>
+
+        <!-- 04. Unity Catalog / Tech Stack -->
+        <section class="ws-section" id="stack">
+          <div class="section-header">
+            <div>
+              <div class="section-crumb mono">Catalog / mukesh_prod / skills_schemas</div>
+              <h2 class="section-title">Tech Stack &amp; Platform Capabilities</h2>
+            </div>
+          </div>
+
+          <div class="skills-grid" id="skillsGrid"></div>
+        </section>
+
+        <!-- 05. Verified Certifications -->
+        <section class="ws-section" id="certifications">
+          <div class="section-header">
+            <div>
+              <div class="section-crumb mono">Governance / Verified Credentials</div>
+              <h2 class="section-title">9 Databricks &amp; Microsoft Certifications</h2>
+            </div>
+            <div class="filter-bar" id="certFilters" role="group" aria-label="Filter certifications by issuer">
+              <button class="filter-btn active" data-issuer="all">All (9)</button>
+              <button class="filter-btn" data-issuer="Databricks">Databricks (5)</button>
+              <button class="filter-btn" data-issuer="Microsoft">Microsoft (4)</button>
+            </div>
+          </div>
+
+          <div class="certs-grid" id="certsGrid"></div>
+        </section>
+
+        <!-- 06. Education -->
+        <section class="ws-section" id="education">
+          <div class="section-header">
+            <div>
+              <div class="section-crumb mono">Workspace / Academic Foundation</div>
+              <h2 class="section-title">Education</h2>
+            </div>
+          </div>
+
+          <div class="edu-grid" id="educationGrid"></div>
+        </section>
+
+        <!-- 07. Databricks SQL Editor & Contact -->
+        <section class="ws-section" id="contact">
+          <div class="section-header">
+            <div>
+              <div class="section-crumb mono">SQL Editor / candidate_profile.sql</div>
+              <h2 class="section-title">Contact &amp; Availability</h2>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-card-wrap">
+              <p class="contact-intro">
+                Based in Dublin, Ireland and targeting Mid-to-Senior Azure Data Engineer, Databricks Data Engineer, Fabric Data Engineer, Data Platform, and AI/ML Engineer roles starting around January 2027. Stamp 1G, authorised to work full-time in Ireland with no employment permit required.
+              </p>
+
+              <div class="contact-list">
+                <div class="contact-item">
+                  <span class="mono contact-label">EMAIL</span>
+                  <div class="contact-row">
+                    <a href="mailto:mukesh.saren012@gmail.com" class="contact-value">mukesh.saren012@gmail.com</a>
+                    <button class="copy-btn mono" data-copy="mukesh.saren012@gmail.com">Copy</button>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <span class="mono contact-label">PHONE (IRELAND)</span>
+                  <div class="contact-row">
+                    <a href="tel:+353892161084" class="contact-value">+353 89 216 1084</a>
+                    <button class="copy-btn mono" data-copy="+353 89 216 1084">Copy</button>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <span class="mono contact-label">LINKS</span>
+                  <div class="contact-links">
+                    <a href="https://github.com/MukeshSaren18" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">GitHub ↗</a>
+                    <a href="https://linkedin.com/in/mukeshsarenr" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">LinkedIn ↗</a>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="contact-card">
-              <span class="mono contact-label">PROFILES</span>
-              <div class="contact-links">
-                <a href="https://github.com/MukeshSaren18" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
-                  GitHub ↗
-                </a>
-                <a href="https://linkedin.com/in/mukeshsarenr" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
-                  LinkedIn ↗
-                </a>
+            <!-- Interactive Databricks SQL Editor -->
+            <div class="sql-editor">
+              <div class="sql-toolbar">
+                <div class="sql-toolbar-left">
+                  <button class="run-sql-btn" id="runSqlBtn" type="button">
+                    <span>▶</span> Run
+                  </button>
+                  <span class="mono sql-warehouse">SQL Warehouse · Dublin Serverless</span>
+                </div>
+                <button class="copy-btn mono" id="copySqlBtn">Copy SQL</button>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- SQL / Profile Query Terminal -->
-        <div class="sql-console">
-          <div class="panel-header">
-            <div class="panel-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <span class="mono panel-title">spark-sql // candidate_profile.sql</span>
-            <button class="copy-btn mono" id="copySqlBtn">Copy SQL</button>
-          </div>
-          <pre class="sql-code mono" id="sqlCode"><span class="kw">SELECT</span>
+              <pre class="sql-code mono" id="sqlCode"><span class="kw">SELECT</span>
   name,
   location,
-  target_roles,
+  work_auth,
   production_scale,
-  verified_certifications
+  certifications
 <span class="kw">FROM</span> dublin_talent.data_engineers
-<span class="kw">WHERE</span> github_handle = <span class="str">'MukeshSaren18'</span>
-  <span class="kw">AND</span> sla_compliance &gt;= <span class="num">0.99</span>;
+<span class="kw">WHERE</span> github = <span class="str">'MukeshSaren18'</span>
+  <span class="kw">AND</span> sla &gt;= <span class="num">0.99</span>;</pre>
+              <div class="sql-result" id="sqlResult">
+                <div class="sql-result-bar mono">
+                  <span class="sql-ok">✓ 1 row</span>
+                  <span id="sqlRuntime">0.12s · Ready</span>
+                </div>
+                <div class="sql-table-wrap">
+                  <table class="sql-table mono">
+                    <thead>
+                      <tr>
+                        <th>name</th>
+                        <th>location</th>
+                        <th>work_auth</th>
+                        <th>production_scale</th>
+                        <th>certifications</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Mukesh Saren Ramu</td>
+                        <td>Dublin, IE</td>
+                        <td>Stamp 1G (No Permit)</td>
+                        <td>400+ pipelines · 2TB+/day</td>
+                        <td>9 (5 DBX, 4 MS)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-<span class="cmt">-- Result (1 row fetched in 12 ms)</span>
-<span class="cmt">-- name:         Mukesh Saren Ramu</span>
-<span class="cmt">-- location:     Dublin, Ireland (Open to Relocation)</span>
-<span class="cmt">-- scale:        400+ pipelines | 2TB+/day | 50% MTTR cut</span>
-<span class="cmt">-- certs:        9 (5 Databricks, 4 Microsoft)</span>
-<span class="cmt">-- work_auth:    Stamp 1G (No Employment Permit Required)</span>
-<span class="cmt">-- availability: January 2027</span></pre>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="mono">© <span id="year"></span> Mukesh Saren Ramu · Dublin, Ireland</p>
-      <div class="footer-links mono">
-        <a href="https://github.com/MukeshSaren18" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://linkedin.com/in/mukeshsarenr" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="#top">Back to top ↑</a>
-      </div>
+        <footer class="ws-footer mono">
+          <span>© <span id="year"></span> Mukesh Saren Ramu · Azure Databricks Workspace Portfolio</span>
+          <a href="#overview">Back to top ↑</a>
+        </footer>
+      </main>
     </div>
-  </footer>
+  </div>
 
-  <!-- Project Architecture Modal -->
+  <!-- Architecture Inspection Modal -->
   <div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -345,24 +411,22 @@
           <h3 class="modal-title" id="modalTitle"></h3>
         </div>
         <button class="icon-btn" id="closeModalBtn" aria-label="Close project details">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 6L6 18M6 6l12 12"></path>
           </svg>
         </button>
       </div>
-      <div class="modal-body" id="modalBody">
-        <!-- Populated by app.js -->
-      </div>
+      <div class="modal-body" id="modalBody"></div>
       <div class="modal-footer">
         <a href="#" id="modalGithubLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          View Repository on GitHub ↗
+          Open Repository on GitHub ↗
         </a>
         <button class="btn btn-secondary" id="closeModalBtnFooter">Close</button>
       </div>
     </div>
   </div>
 
-  <script src="data.js?v=20261225b"></script>
-  <script src="app.js?v=20261225b"></script>
+  <script src="data.js?v=20261229e"></script>
+  <script src="app.js?v=20261229e"></script>
 </body>
 </html>

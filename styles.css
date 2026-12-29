@@ -656,12 +656,14 @@ a {
   justify-content: space-between;
   gap: 8px;
   width: 100%;
+  min-height: 52px;
   text-align: left;
   padding: 8px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
+  font-family: inherit;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
@@ -719,7 +721,11 @@ a {
 
 .dag-inspector {
   margin: 0 12px 12px;
-  padding: 9px 11px;
+  padding: 10px 12px;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   border-radius: var(--radius-sm);
   background: var(--surface);
   border: 1px dashed var(--border-strong);
